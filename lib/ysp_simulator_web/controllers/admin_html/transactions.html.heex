@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Log - YSP Simulator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f7fafc;
+      padding: 20px;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 { font-size: 28px; font-weight: 600; }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .actions {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+    .table-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: #f7fafc;
+      padding: 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #718096;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    td {
+      padding: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #2d3748;
+    }
+    tr:hover {
+      background: #f7fafc;
+    }
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-approved { background: #c6f6d5; color: #22543d; }
+    .status-failed { background: #fed7d7; color: #742a2a; }
+    .status-pending { background: #feebc8; color: #744210; }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #718096;
+    }
+    .empty-icon { font-size: 48px; margin-bottom: 16px; }
+    code {
+      background: #edf2f7;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>🧪 YSP Simulator - Transaction Log</h1>
+      <p style="margin-top: 8px; opacity: 0.9;">Payment Gateway Testing Environment</p>
+    </div>
+    <div class="badge">
+      <%= length(@transactions) %> Transactions
+    </div>
+  </div>
+  
+  <div class="actions">
+    <button class="btn btn-primary" onclick="location.reload()">🔄 Refresh</button>
+    <form action={~p"/admin/transactions/clear"} method="post" style="display: inline;" onsubmit="return confirm('Clear all transactions?')">
+      <button type="submit" class="btn btn-danger">🗑️ Clear All</button>
+    </form>
+  </div>
+  
+  <div class="table-container">
+    <%= if Enum.empty?(@transactions) do %>
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>No transactions yet</h2>
+        <p style="margin-top: 8px;">Transactions will appear here when payments are processed through the simulator.</p>
+      </div>
+    <% else %>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Txn ID</th>
+            <th>Order No</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Card</th>
+            <th>Status</th>
+            <th>OTP</th>
+            <th>Auth Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= for txn <- @transactions do %>
+            <tr>
+              <td>
+                <%= if txn.timestamp do %>
+                  <%= Calendar.strftime(txn.timestamp, "%H:%M:%S") %><br>
+                  <small style="color: #a0aec0;"><%= Calendar.strftime(txn.timestamp, "%Y-%m-%d") %></small>
+                <% else %>
+                  -
+                <% end %>
+              </td>
+              <td><code><%= String.slice(txn.transaction_id, 0, 12) %>...</code></td>
+              <td><%= txn.order_no %></td>
+              <td><code><%= txn.merchant_id %></code></td>
+              <td style="font-weight: 600;"><%= txn.currency %> <%= txn.amount %></td>
+              <td><code><%= String.slice(txn.card_number || "XXXX", 0, 4) %>****<%= String.slice(txn.card_number || "XXXX", -4, 4) %></code></td>
+              <td>
+                <span class={"status-badge status-#{
+                  case txn.status do
+                    "APPROVED" -> "approved"
+                    "FAILED" -> "failed"
+                    _ -> "pending"
+                  end
+                }"}>
+                  <%= txn.status %>
+                </span>
+              </td>
+              <td>
+                <%= if txn.otp do %>
+                  <code><%= txn.otp %></code>
+                  <%= if txn.otp_attempts > 0 do %>
+                    <br><small style="color: #a0aec0;">(<%= txn.otp_attempts %> attempts)</small>
+                  <% end %>
+                <% else %>
+                  -
+                <% end %>
+              </td>
+              <td>
+                <%= if Map.get(txn, :auth_code) do %>
+                  <code><%= txn.auth_code %></code>
+                <% else %>
+                  -
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </div>
+</body>
+</html>

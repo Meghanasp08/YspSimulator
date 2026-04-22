@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Processing...</title>
+  <style>
+    body { margin: 0; padding: 0; display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Auto-submit form with AC response parameters -->
+  <form id="paymentResponseForm" action={@return_url} method="POST" style="display: none;">
+    <%= for {key, value} <- @response_params do %>
+      <input type="hidden" name={key} value={value}>
+    <% end %>
+  </form>
+
+  <script>
+    // Auto-submit form immediately (no delay, no UI shown)
+    console.log('Payment <%= @status %> - Auto-submitting to merchant...');
+    document.getElementById('paymentResponseForm').submit();
+  </script>
+</body>
+</html>
+
