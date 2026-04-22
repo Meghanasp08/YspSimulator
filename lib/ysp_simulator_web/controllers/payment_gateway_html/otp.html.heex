@@ -150,7 +150,9 @@
       <div class="amount-value"><%= @currency %> <%= @amount %></div>
     </div>
     
-    <div id="errorMessage" class="error-message"></div>
+    <div id="errorMessage" class="error-message" style={if @error_message, do: "display: block;"}>
+      <%= @error_message %>
+    </div>
     
     <form id="otpForm" action={~p"/otp/#{@transaction_id}/verify"} method="post">
       <div class="otp-inputs">

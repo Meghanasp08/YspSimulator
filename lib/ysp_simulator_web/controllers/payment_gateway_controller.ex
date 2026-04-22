@@ -69,7 +69,8 @@ defmodule YspSimulatorWeb.PaymentGatewayController do
           amount: transaction.amount,
           currency: transaction.currency,
           masked_mobile: mask_mobile(transaction.customer_mobile),
-          attempts_remaining: 3 - transaction.otp_attempts
+          attempts_remaining: 3 - transaction.otp_attempts,
+          error_message: nil
         )
     end
   end
@@ -95,11 +96,25 @@ defmodule YspSimulatorWeb.PaymentGatewayController do
             
             {:error, _reason, response_code} ->
               # Update attempts
+              attempts = transaction.otp_attempts + 1
+
               TransactionStore.update(transaction_id, %{
-                otp_attempts: transaction.otp_attempts + 1
+                otp_attempts: attempts
               })
-              
-              handle_otp_failure(conn, transaction, response_code, "Invalid OTP")
+
+              if attempts >= 3 do
+                handle_otp_failure(conn, transaction, response_code, "Invalid OTP")
+              else
+                render(conn, :otp,
+                  layout: false,
+                  transaction_id: transaction_id,
+                  amount: transaction.amount,
+                  currency: transaction.currency,
+                  masked_mobile: mask_mobile(transaction.customer_mobile),
+                  attempts_remaining: 3 - attempts,
+                  error_message: "Invalid OTP. Please try again."
+                )
+              end
           end
         end
     end
