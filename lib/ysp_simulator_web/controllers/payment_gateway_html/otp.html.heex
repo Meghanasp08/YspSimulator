@@ -61,27 +61,6 @@
       font-weight: 600;
       margin-bottom: 24px;
     }
-    .test-otp-display {
-      background: #fef3c7;
-      border: 2px dashed #f59e0b;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 24px;
-    }
-    .test-otp-label {
-      color: #92400e;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .test-otp-value {
-      font-size: 32px;
-      font-weight: 700;
-      color: #b45309;
-      letter-spacing: 6px;
-      font-family: 'Courier New', monospace;
-    }
     .otp-inputs {
       display: flex;
       gap: 10px;
@@ -182,12 +161,6 @@
     <div class="amount-display">
       <div class="amount-label">Transaction Amount</div>
       <div class="amount-value"><%= @currency %> <%= @amount %></div>
-    </div>
-    
-    <!-- Test Mode: Display actual OTP -->
-    <div class="test-otp-display">
-      <div class="test-otp-label">⚠️ Test OTP (For Simulator Only)</div>
-      <div class="test-otp-value"><%= @otp %></div>
     </div>
     
     <div id="errorMessage" class="error-message"></div>

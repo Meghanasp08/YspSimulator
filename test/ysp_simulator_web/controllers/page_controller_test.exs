@@ -3,6 +3,13 @@ defmodule YspSimulatorWeb.PageControllerTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "Peace of mind from prototype to production"
+
+    document =
+      conn
+      |> html_response(200)
+      |> LazyHTML.from_fragment()
+
+    assert document |> LazyHTML.query_by_id("simulator-home") |> Enum.count() == 1
+    assert document |> LazyHTML.query_by_id("fixed-otp-behavior") |> LazyHTML.text() =~ "123456"
   end
 end

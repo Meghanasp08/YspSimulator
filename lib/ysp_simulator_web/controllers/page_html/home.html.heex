@@ -1,11 +1,16 @@
-<div style="min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; padding: 20px;">
+<div
+  id="simulator-home"
+  style="min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; padding: 20px;"
+>
   <div style="background: white; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 800px; padding: 48px;">
     <div style="text-align: center; margin-bottom: 40px;">
       <h1 style="font-size: 48px; margin-bottom: 16px;">🧪 YSP Simulator</h1>
       <p style="font-size: 20px; color: #718096;">Payment Gateway Testing Environment</p>
       <div style="background: #fef3c7; border: 2px solid #f59e0b; border-radius: 8px; padding: 12px; margin-top: 16px;">
         <strong style="color: #92400e;">⚠️ TEST MODE ONLY</strong>
-        <p style="color: #92400e; font-size: 14px; margin-top: 4px;">This is a simulator for testing Narada® SECURE-PG integration</p>
+        <p style="color: #92400e; font-size: 14px; margin-top: 4px;">
+          This is a simulator for testing Narada® SECURE-PG integration
+        </p>
       </div>
     </div>
 
@@ -31,11 +36,17 @@
       <h2 style="font-size: 20px; margin-bottom: 16px; color: #2d3748;">🎯 How to Use</h2>
       
       <ol style="color: #4a5568; line-height: 1.8;">
-        <li><strong>Configure your merchant checkout</strong> to send payment requests to this simulator endpoint</li>
+        <li>
+          <strong>Configure your merchant checkout</strong>
+          to send payment requests to this simulator endpoint
+        </li>
         <li><strong>Submit a payment</strong> from your checkout page</li>
-        <li><strong>OTP will be displayed</strong> on screen (random 6-digit number)</li>
+        <li><strong>Use the fixed simulator OTP</strong> 123456</li>
         <li><strong>Enter the OTP</strong> to complete the payment</li>
-        <li><strong>View transaction logs</strong> at <a href="/admin/transactions" style="color: #667eea;">/admin/transactions</a></li>
+        <li>
+          <strong>View transaction logs</strong>
+          at <a href="/admin/transactions" style="color: #667eea;">/admin/transactions</a>
+        </li>
       </ol>
     </div>
 
@@ -45,33 +56,51 @@
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
         <div>
           <strong style="color: #2c5282;">Merchant ID:</strong>
-          <code style="background: white; padding: 6px 12px; border-radius: 6px; display: block; margin-top: 4px;">840000008400001</code>
+          <code style="background: white; padding: 6px 12px; border-radius: 6px; display: block; margin-top: 4px;">
+            840000008400001
+          </code>
         </div>
         <div>
           <strong style="color: #2c5282;">Port:</strong>
-          <code style="background: white; padding: 6px 12px; border-radius: 6px; display: block; margin-top: 4px;">4055</code>
+          <code style="background: white; padding: 6px 12px; border-radius: 6px; display: block; margin-top: 4px;">
+            4055
+          </code>
         </div>
       </div>
 
       <div style="margin-bottom: 16px;">
         <strong style="color: #2c5282;">Supported Security:</strong>
         <div style="margin-top: 8px;">
-          <span style="background: white; padding: 6px 12px; border-radius: 6px; display: inline-block; margin-right: 8px;">IPGSECURE (RSA)</span>
-          <span style="background: white; padding: 6px 12px; border-radius: 6px; display: inline-block;">MERSECURE (HMAC)</span>
+          <span style="background: white; padding: 6px 12px; border-radius: 6px; display: inline-block; margin-right: 8px;">
+            IPGSECURE (RSA)
+          </span>
+          <span style="background: white; padding: 6px 12px; border-radius: 6px; display: inline-block;">
+            MERSECURE (HMAC)
+          </span>
         </div>
       </div>
 
       <div>
         <strong style="color: #2c5282;">OTP Behavior:</strong>
-        <p style="margin-top: 4px; color: #4a5568;">Random 6-digit OTP generated and displayed on screen</p>
+        <p id="fixed-otp-behavior" style="margin-top: 4px; color: #4a5568;">
+          Fixed simulator OTP:
+          <code style="background: white; padding: 4px 8px; border-radius: 6px;">123456</code>
+        </p>
       </div>
     </div>
 
     <div style="display: flex; gap: 16px;">
-      <a href="/admin/transactions" style="flex: 1; background: #667eea; color: white; padding: 16px; border-radius: 12px; text-align: center; text-decoration: none; font-weight: 600;">
+      <a
+        href="/admin/transactions"
+        style="flex: 1; background: #667eea; color: white; padding: 16px; border-radius: 12px; text-align: center; text-decoration: none; font-weight: 600;"
+      >
         📊 View Transactions
       </a>
-      <a href="http://demo.ctrmv.com:4065/demo_checkout_page.html" target="_blank" style="flex: 1; background: #48bb78; color: white; padding: 16px; border-radius: 12px; text-align: center; text-decoration: none; font-weight: 600;">
+      <a
+        href="http://demo.ctrmv.com:4065/demo_checkout_page.html"
+        target="_blank"
+        style="flex: 1; background: #48bb78; color: white; padding: 16px; border-radius: 12px; text-align: center; text-decoration: none; font-weight: 600;"
+      >
         🛒 Test Checkout
       </a>
     </div>

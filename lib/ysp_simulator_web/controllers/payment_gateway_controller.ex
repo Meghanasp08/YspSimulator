@@ -66,7 +66,6 @@ defmodule YspSimulatorWeb.PaymentGatewayController do
         render(conn, :otp,
           layout: false,
           transaction_id: transaction_id,
-          otp: transaction.otp,
           amount: transaction.amount,
           currency: transaction.currency,
           masked_mobile: mask_mobile(transaction.customer_mobile),

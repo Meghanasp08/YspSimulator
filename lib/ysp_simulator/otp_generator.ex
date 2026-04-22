@@ -4,12 +4,10 @@ defmodule YspSimulator.OtpGenerator do
   """
 
   @doc """
-  Generate a random 6-digit OTP
+  Return the fixed simulator OTP
   """
   def generate do
-    :rand.uniform(999999)
-    |> Integer.to_string()
-    |> String.pad_leading(6, "0")
+    "123456"
   end
 
   @doc """
